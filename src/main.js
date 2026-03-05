@@ -30,8 +30,14 @@ function weatherCodeToDescription(code) {
   return descriptions[code] ?? "Unknown";
 }
 
+function updateUI(location, forecast) {
+  document.getElementById("name").innerText = location.name;
+  document.getElementById("condition").innerText = forecast.description;
+  document.getElementById("temperature").innerHTML = `${forecast.temperature} &#8451`;
+}
+
 function getCurrentWeather(location) {
-  const url = `${FORECAST_URL}?latitude=${location.latitude}&longitude=${location.logitude}&current=temperature_2m,weather_code`;
+  const url = `${FORECAST_URL}?latitude=${location.latitude}&longitude=${location.longitude}&current=temperature_2m,weather_code`;
   fetch(url)
     .then((response) => response.json())
     .then((data) => {
